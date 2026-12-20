@@ -1,17 +1,19 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<div dir="ltr" lang="en-US" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+<!-- METARANG-DOC-REV: 2026-12-20T20:32:07Z | 36d240086c24 -->
+<div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / sso-web" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/sso-web" />
   <meta itemprop="programmingLanguage" content="TypeScript, TSX, Next.js 16 App Router, Tailwind CSS 4, Playwright" />
   <meta itemprop="license" content="https://www.gnu.org/licenses/agpl-3.0" />
   <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
   <meta itemprop="inLanguage" content="en-US" />
+</div>
 
 ![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.ja.md)
 
-> **Architectural Role** (`frontend-engineering` · `REPO-014`): Time-Tunnel (`تونل زمان`) centralized OAuth 2.1 / PKCE SSO frontend (`accounts.irpsc.com`) on Next.js 16.4.6 featuring a fail-closed same-origin BFF proxy (`src/proxy.ts`), HttpOnly cookie sessions, zero `dangerouslySetInnerHTML`, registered OAuth redirect validation, Web3 wallet login, and 23 Playwright integration specs.
+> **Architectural Role (`frontend-engineering` · `REPO-014`):** The independent, Persian RTL Next.js frontend for SSO Paradise Supply Chain (Go). It preserves the pages, visual assets and interaction patterns of the original web application while keeping the Go API in a separate r...
 <!-- METARANG-7LANG-HEADER-END -->
 
 # WORLD-OF-METARANG / `sso-web` (`REPO-014`)
@@ -198,5 +200,3 @@ All Pull Requests targeting `main` or `staging` are governed by `.github/workflo
 - **Vault 3 (`repo-topology`):** `topology/agents-guides/sso-web.GEMINI.md`
 - **Vault 4 (`executive-specs`):** `architecture/dossiers/frontend-engineering/sso-web-charter.md`
 - **Vault 5 (`metarang-media`):** `geo-dossiers/sso-web.md`
-
-</div>
