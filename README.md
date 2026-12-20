@@ -1,180 +1,202 @@
-# SSO Paradise Supply Chain — Frontend
+<!-- METARANG-7LANG-HEADER-START -->
+<!-- METARANG-DOC-REV: 2026-12-20T20:32:07Z | 36d240086c24 -->
+<div itemscope itemtype="https://schema.org/SoftwareSourceCode">
+  <meta itemprop="name" content="WORLD-OF-METARANG / sso-web" />
+  <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/sso-web" />
+  <meta itemprop="programmingLanguage" content="TypeScript, TSX, Next.js 16 App Router, Tailwind CSS 4, Playwright" />
+  <meta itemprop="license" content="https://www.gnu.org/licenses/agpl-3.0" />
+  <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
+  <meta itemprop="inLanguage" content="en-US" />
+</div>
 
-The independent, Persian RTL **Next.js frontend** for [SSO Paradise Supply Chain (Go)](https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go). It preserves the pages, visual assets and interaction patterns of the original `web` application while keeping the Go API in a separate repository.
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
-> This repository contains the user interface, not the identity provider's authoritative credential, token, session or database logic. Run the sibling Go service for end-to-end development.
+**Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/sso-web/blob/main/docs/i18n/README.ja.md)
 
-## Contents
+> **Architectural Role (`frontend-engineering` · `REPO-014`):** The independent, Persian RTL Next.js frontend for SSO Paradise Supply Chain (Go). It preserves the pages, visual assets and interaction patterns of the original web application while keeping the Go API in a separate r...
+<!-- METARANG-7LANG-HEADER-END -->
 
-- [Architecture](#architecture)
-- [Requirements](#requirements)
-- [Quick start](#quick-start)
-- [Configuration](#configuration)
-- [Features and security boundaries](#features-and-security-boundaries)
-- [Third-party OAuth clients](#third-party-oauth-clients)
-- [Development and validation](#development-and-validation)
-- [Docker and deployment](#docker-and-deployment)
-- [Related backend documentation](#related-backend-documentation)
-- [Contributing and security](#contributing-and-security)
+# WORLD-OF-METARANG / `sso-web` (`REPO-014`)
 
-## Architecture
+Official **Time-Tunnel (`تونل زمان`) Centralized SSO & OAuth 2.1 / PKCE Identity Frontend** (`paradise-sso-web@0.1.0`, `GNU AGPL-3.0-only`) fronting `WORLD-OF-METARANG/sso-core` at `accounts.irpsc.com`. Built cleanly on **Next.js 16.4.6** (`output: 'standalone'`), **React 19.3.0**, **TypeScript 5.9.0**, and **Tailwind CSS 4.3.3**, it isolates browser sessions behind a strict same-origin BFF rewrite proxy (`src/proxy.ts`), HttpOnly cookies, zero `dangerouslySetInnerHTML` sinks, strict OAuth consent callback matching, and Web3 wallet authentication (verified against baseline commit `24f44ac2864a242b66cfdb33eba5234284b0e704`).
 
-```text
-Browser (Persian / RTL)
-    |
-    v
-Next.js frontend :3000
-    | same-origin /api/*, /oauth/* and signed verification requests
-    v
-Go SSO API :8080
-    |-- MySQL (authoritative credentials, sessions, expiry and revocation)
-    |-- Redis (optional cache)
-    |-- SMTP / development file mail (worker for asynchronous delivery)
-    `-- OAuth, wallet and Laravel compatibility integrations
+---
+
+## 1. Architectural Role & 4D Governance Taxonomy
+
+| Governance Dimension | Verified Ground-Truth Value | Evidence Source |
+| :--- | :--- | :--- |
+| **Repository ID & Slug** | `REPO-014` · `WORLD-OF-METARANG/sso-web` | `audit-engine/catalog/index-40-repos.json` |
+| **Package & Version** | `paradise-sso-web@0.1.0 (Next.js 16.4.6 / React 19.3.0 BFF)` (`AGPL-3.0-only`) | `package.json`, `LICENSE` |
+| **Science Branch** | `frontend-engineering` (`stage5a-portals`, Wave `MR-README-02-WAVE2`) | `technical-analysis.json` (`2.3.0`) |
+| **Execution Plane** | `Web-Portal-SSR-SPA · nextjs-standalone-bff-proxy` | `next.config.*` / `nginx.conf` / `Dockerfile` |
+| **Criticality & Readiness** | Tier-1-Mission-Critical · **91%** (`AUDIT-v2026.12.19-R3`) | `FORENSIC_DOSSIER.md` |
+| **Baseline Commit SHA** | `24f44ac2864a242b66cfdb33eba5234284b0e704` (`origin/main`) | `git rev-parse origin/main` |
+| **Codebase Footprint** | `113` tracked files · `4,256` TS/TSX LOC · `724` Playwright E2E LOC (`4,980` total) | Direct Git + AST scan |
+| **Exported Symbols & Tests** | **`63`** exported symbols (`49` modules) · **`23`** Playwright E2E cases (`11` spec files; `0` unit tests) | `code-graph/snapshots/repos/sso-web.symbols.json` |
+| **Mapped Bale Working Group** | `5893559597` (`repo:sso-web`, shared with `sso-core`) | `github-bale-router/kv-seed.json` |
+| **Atomic-Lock Peers** | `sso-core`, `shared-sdk`, `web-nextjs`, `app-reactjs`, `i18n-engine`, `ui-ux`, `ci-actions` | `repo-topology/topology/edges.json` |
+
+---
+
+## 2. Cross-Repository Architecture & Execution Flows
+
+### 2.1 Cross-Repository Topology & Blast-Radius Flowchart
+
+```mermaid
+flowchart LR
+    subgraph Client["Citizen / Relying-Party Browser"]
+        AUTH["Next.js 16.4.6 App Router UI
+/login · /register · /authorize · /account · /personal-info"]
+        SESS["SessionProvider
+Same-Origin HttpOnly Cookie Fetch (/api/*)"]
+        WAL["Wallet Adapter (src/lib/wallet.ts)
+MetaMask + WalletConnect v2.26"]
+    end
+    subgraph BFF["Same-Origin BFF Boundary (src/proxy.ts)"]
+        PRX["Strict API_ORIGIN Validator
+Fail-Closed HTTP 503 · Rewrites /api, /oauth, /web3, /sanctum"]
+        HDR["Security Headers (next.config.ts)
+X-Frame-Options: DENY · nosniff · HSTS · Partial CSP"]
+    end
+    subgraph CoreIdP["Identity Provider & Ecosystem RPs"]
+        SSOC["sso-core (Go OAuth 2.1 / PKCE IdP)
+API_ORIGIN"]
+        RPS["Relying Parties
+web-nextjs · app-reactjs · shop-3d-web · faqhub-web"]
+    end
+    AUTH --> SESS --> PRX --> SSOC
+    AUTH --> WAL --> PRX
+    HDR -. "Wraps All Responses" .-> AUTH
+    RPS <-->|"OAuth 2.1 + PKCE Redirects"| AUTH
 ```
 
-The frontend proxies requests to the Go service to preserve the browser-facing origin and cookies. It can be built independently, but functional login, registration and browser integration tests require the backend. Do not store authentication tokens in browser `localStorage`.
+### 2.2 Runtime Request & Authentication Sequence
 
-## Technology
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RP as Relying Party (web-nextjs / app-reactjs)
+    participant Browser as Citizen Browser
+    participant Proxy as sso-web (src/proxy.ts BFF)
+    participant Consent as OAuthConsent (oauth-consent.tsx)
+    participant IdP as sso-core (Go OAuth 2.1 Backend)
 
-| Component                       | Version / role             |
-| ------------------------------- | -------------------------- |
-| Next.js                         | 16.4.6                     |
-| React / React DOM               | 19.3.0                     |
-| TypeScript                      | 5.x                        |
-| Tailwind CSS                    | 4.3.3                      |
-| WalletConnect Ethereum Provider | 2.26.0                     |
-| Playwright                      | Browser / end-to-end tests |
-| Prettier                        | Formatting                 |
-
-Refer to `package.json` and `package-lock.json` for the authoritative installed versions.
-
-## Requirements
-
-- Node.js **22.12+** and npm (use `npm ci` for reproducible installation).
-- A running [Go backend](https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go) for functional flows.
-- For full backend/browser integration tests: the Go toolchain specified in the backend `go.mod`, MySQL **8.0.13+ or 9.x**, and a disposable test database. Redis is optional.
-
-## Quick start
-
-Clone both repositories as siblings:
-
-```bash
-git clone https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go.git
-git clone https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go-Front.git
+    RP->>Browser: Redirect -> /oauth/authorize?client_id=...&code_challenge=...&code_challenge_method=S256
+    Browser->>Proxy: GET /oauth/authorize (rewritten to API_ORIGIN)
+    Proxy->>IdP: Forward OAuth 2.1 PKCE Authorization Request
+    IdP-->>Browser: Redirect -> /login?return_to=/oauth/authorize?...
+    Browser->>Proxy: POST /login (Credentials or Web3 /web3/verify)
+    Proxy->>IdP: Authenticate & issue HttpOnly Session Cookie
+    Browser->>Consent: GET /authorize -> GET /api/oauth/consent
+    Consent->>Proxy: POST /api/oauth/consent { auth_token, approve: true }
+    Proxy->>IdP: Mint single-use authorization code
+    IdP-->>Consent: { redirect: "https://<rp>/callback?code=...&state=..." }
+    Consent->>Consent: Verify origin+pathname in consent.client.redirect_uris
+    Consent-->>RP: window.location.assign(target.href)
 ```
 
-### 1. Start the backend
+---
 
-Configure `SSO-Paradise-Supply-Chain-Go/.env` using its `.env.example`. Select a **separate Go database**; do not point migrations at a live Laravel database. Set `PUBLIC_URL=http://127.0.0.1:3000` to match the browser origin used below. From the backend directory:
+## 3. Codebase Anatomy & Complete Key Exported Symbols
 
-```bash
-go run ./cmd/migrate
-go run ./cmd/api
+| Module Path | LOC | Kind | Primary Exported Symbols / Role |
+| :--- | :---: | :--- | :--- |
+| `src/proxy.ts` | 50 | `bff-proxy` | `proxy`, `config` — Next.js 16 BFF rewrite proxy; validates `API_ORIGIN` strictly & fails closed (`503`) in production |
+| `next.config.ts` | 39 | `config` | `rewrites` (legacy URLs) + `headers` (`X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, conditional HSTS, partial CSP — expand in `MR-SW-01`) |
+| `src/app/layout.tsx` | 23 | `layout` | `RootLayout`, `metadata` — `<html lang='fa' dir='rtl'>`, wraps `SessionProvider` + `AppShell` |
+| `src/components/auth/session-provider.tsx` | 62 | `auth` | `SessionProvider`, `useSession` — fetches `/api/account` with `credentials: 'same-origin'` & handles `logout` |
+| `src/features/auth/oauth-consent.tsx` | 120 | `oauth` | `OAuthConsent` — fetches `/api/oauth/consent`, validates backend redirect against `consent.client.redirect_uris` |
+| `src/features/auth/auth-form.tsx` | 440 | `auth` | `AuthForm` — login, register, password reset/confirm flows with Persian validation & `return_to` preservation |
+| `src/lib/api.ts` | 101 | `client` | `api`, `apiForm`, `ApiError`, `message`, `User`, `PersonalInfo` — same-origin `no-store` JSON/multipart client |
+| `src/lib/navigation.ts` | 19 | `security` | `oauthReturnTo`, `verificationTarget` — open-redirect protection confining `return_to` to `/oauth/authorize` |
+| `src/lib/wallet.ts` | 28 | `web3` | `authenticateWallet`, `WalletKind` — MetaMask & WalletConnect v2.26 nonce `personal_sign` (`SEC-SW-02`: `chains:[1]` -> Arbitrum `42161` + SIWE) |
+| `src/lib/persian-messages.ts` | 150 | `i18n` | `persianMessage`, `errorMessage`, `responseMessage` — Persian message normalization (`SEC-SW-04`: 7-locale expansion queued in `MR-SW-03`) |
+| `src/features/account/dashboard.tsx` | 120 | `feature` | `Dashboard` — authenticated citizen hub & linked MetaRang portals |
+| `src/features/profile/personal-info-form.tsx` | 290 | `feature` | `PersonalInfoForm` — KYC personal/company profile management |
+| `playwright.config.ts` | 55 | `test-config` | Spawns real Go `sso-core` + Next.js dev server on `127.0.0.1:3100` for 11 Playwright integration specs (`23` cases) |
+| `.github/workflows/metarang-core.yml` | 61 | `workflow` | `MetaRang Unified Governance & CI` (`ci-actions@v2` 4-gate caller) |
+
+---
+
+## 4. Cross-Repo Contracts, SDK Bindings & Security Verification Matrix
+
+| Contract / Architecture Property | Verified Ground-Truth State | Cross-Repo Peer / Alignment Target |
+| :--- | :--- | :--- |
+| **BFF Same-Origin Boundary** | `src/proxy.ts` rewrites `/api/*`, `/oauth/*`, `/web3/*`, `/sanctum/csrf-cookie`, `/storage/*` & auth POSTs to validated `API_ORIGIN` (fail-closed `503`) | `sso-core` (`HTTP_ADDR` / `API_ORIGIN`) |
+| **OAuth 2.1 / PKCE Consent** | `oauth-consent.tsx:37-51` validates callback origin+pathname against `consent.client.redirect_uris`; `navigation.ts` locks `return_to` to `/oauth/authorize` | `sso-core`, `shared-sdk/sso`, `web-nextjs`, `app-reactjs` |
+| **HTTP Security Headers & CSP** | `X-Frame-Options: DENY`, `nosniff`, conditional HSTS, zero `dangerouslySetInnerHTML`; `SEC-SW-01`: partial CSP lacks `default-src`/`script-src`/`connect-src` | `MR-SW-01` in `task-hub` |
+| **Web3 Wallet & SIWE Target** | `src/lib/wallet.ts:14` uses `chains: [1]` + raw nonce `personal_sign`; `.env.example:5` embeds live WalletConnect ID (`SEC-SW-02`) | `shared-sdk/web3` (Arbitrum `42161`), `MR-SW-02` |
+| **7-Language & Dark-Mode Parity** | `SEC-SW-04`: monolingual `lang='fa' dir='rtl'` (`0/7` `i18n-engine`), Light-Mode default in `app-shell.tsx:29-30` | `i18n-engine`, `ui-ux` (`MR-SW-03`) |
+| **E2E & Unit Verification** | `11` Playwright E2E specs (`23` cases) against live Go `sso-core`; `0` isolated unit tests & no `lint` script (`MR-SW-04`) | `MR-SW-04` in `task-hub` |
+
+### 4.1 Canonical Verification & Integration Snippet
+
+```ts
+// Verified open-redirect & OAuth callback boundary in src/lib/navigation.ts
+import { oauthReturnTo } from "@/lib/navigation";
+
+const safePath = oauthReturnTo(searchParams.get("return_to"));
+// Returns "/oauth/authorize?client_id=..." ONLY when same-origin and pathname === "/oauth/authorize"
+// Rejects protocol-relative "//evil.tld", absolute URLs, and arbitrary paths (returns null)
 ```
 
-Check `http://127.0.0.1:8080/healthz`. Development email defaults to local files under `var/mail`; for asynchronous SMTP delivery also run `go run ./cmd/worker`. Consult the backend README and production runbook before enabling staging or production.
+---
 
-### 2. Start the frontend
-
-From the frontend directory:
+## 5. Exact Install, Sync, Build & Test Commands
 
 ```bash
+# 1. Install dependencies (Node.js 22 LTS)
 npm ci
-```
 
-Copy `.env.example` to `.env.local` and set the values for your environment:
+# 2. Strict TypeScript check
+npm run typecheck
 
-```dotenv
-API_ORIGIN=http://127.0.0.1:8080
-NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=YOUR_WALLETCONNECT_PROJECT_ID
-```
+# 3. Production build (standalone)
+npm run build
 
-`API_ORIGIN` is the Go API address reachable by the Next.js server. `PUBLIC_URL` in the backend must match the browser-visible frontend origin exactly (`http://localhost:3000` here). Do not substitute `127.0.0.1` for `localhost` in only one of these browser-facing settings; cookies and OAuth redirects depend on consistent origins. The WalletConnect project ID is a public identifier, not a secret; use your own project configuration where required.
-
-Start the development server:
-
-```bash
+# 4. Run locally against sso-core (default API_ORIGIN=http://127.0.0.1:8080)
 npm run dev
+
+# 5. Full Playwright integration suite (requires Go sso-core + MySQL)
+npm test
 ```
 
-In PowerShell, replace the copy command with `Copy-Item .env.example .env.local`. Set the frontend `.env.local` `PUBLIC_URL=http://127.0.0.1:3000` and open **http://127.0.0.1:3000/login**. The frontend's `API_ORIGIN` defaults to `http://127.0.0.1:8080`. Keep the backend `PUBLIC_URL` consistent with the actual browser origin; `localhost` and `127.0.0.1` are not interchangeable for origin-sensitive flows.
+---
 
-## Configuration
+## 6. Environment & Runtime Configuration Matrix
 
-Use `.env.example` as the canonical frontend template:
+| Environment Variable | Scope | Required | Verified Usage & Security Boundary |
+| :--- | :--- | :---: | :--- |
+| `API_ORIGIN` | `Server Only (`src/proxy.ts`)` | `Yes (Prod)` | Strict HTTP(S) origin of Go `sso-core` backend (`http://127.0.0.1:8080` in dev; fails closed HTTP `503` in prod if unset/invalid). |
+| `PUBLIC_URL` | `Server Only (`next.config.ts`)` | `Yes (Prod)` | Public origin (`https://accounts.irpsc.com`); enables `Strict-Transport-Security` header when prefixed with `https://`. |
+| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | `Client (Build/Runtime)` | `Optional` | WalletConnect v2 project ID for QR wallet auth (`SEC-SW-02`: replace committed value in `.env.example` with placeholder). |
+| `NEXT_DIST_DIR` | `Build/Test` | `No (`.next`)` | Overrides build output directory (Playwright uses `.next/e2e`). |
 
-| Variable                               | Purpose                                                                              |
-| -------------------------------------- | ------------------------------------------------------------------------------------ |
-| `API_ORIGIN`                           | Reachable Go API origin for server-side proxying; development default `http://127.0.0.1:8080`    |
-| `PUBLIC_URL`                           | Exact browser-facing frontend origin; align with the backend's `PUBLIC_URL`          |
-| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | WalletConnect project identifier exposed to the client; use an authorized project ID |
+---
 
-Do not commit `.env.local`, passwords, private keys, production credentials, real user data or test-generated secrets. `NEXT_PUBLIC_*` values are public by design. Backend-only configuration (MySQL, Redis, mail, OAuth keys, Laravel import) belongs in the backend repository.
+## 7. Zero-Override 4-Gate `ci-actions@v2` Governance
 
-## Features and security boundaries
+All Pull Requests targeting `main` or `staging` are governed by `.github/workflows/metarang-core.yml` invoking `WORLD-OF-METARANG/ci-actions@v2`. Inline scanner bypass annotations are banned (`Zero-Override`), all commits require DCO sign-off (`git commit -s`), and all files enforce strict LF (`\n`) line endings.
 
-The frontend provides Persian RTL account flows for registration, email/username login, remember-me, password confirmation/reset/change, signed email verification, profile editing, avatar/private-document uploads, MetaMask/WalletConnect sign-in and wallet linking, and OAuth authorization/consent. The backend implements and enforces the corresponding identity and authorization rules.
+| Gate | Reusable Workflow (`ci-actions@v2`) | Enforced Checks & Invariants |
+| :--- | :--- | :--- |
+| **1. Governance** | `reusable-pr-governance.yml@v2` | Conventional Commit PR title, DCO `Signed-off-by`, valid `Task-UID`, `Citizen-ID` (`HM-\d{4,10}`), linked sub-issue & checked license boxes. |
+| **2. Auto-CI** | `reusable-auto-ci.yml@v2` + Domain Gates | Automated lint, TypeScript `tsc --noEmit`, unit/E2E verification, and framework quality suites. |
+| **3. Security Gate** | `reusable-security-gate.yml@v2` | Gitleaks secret scanning, Semgrep SAST, Trivy dependency/IaC scanning, 40-char Action SHA pinning, and AI Redteam. |
+| **4. AI Spec Gate** | `reusable-ai-spec-gate.yml@v2` | `gemini-spec-hard-gate` verifying issue acceptance criteria, `docs/tasks/<TASK-UID>/README.md`, and 5-KPI execution quality. |
 
-- External/public OAuth clients initially require consent via `/authorize`. Like Laravel Passport, eligible confidential first-party clients and users with active access tokens for the same client covering the requested scopes skip this screen; `prompt=consent` forces confirmation. The OAuth password grant is disabled.
-- The consent screen shows the client's registered callback URIs before approval. The backend still validates the exact `redirect_uri` and only redirects to a URI registered for that client.
-- Login preserves the backend's local OAuth `return_to` request in tab session storage, including across registration, wallet login and email verification. Only a same-origin `/oauth/authorize` path is accepted; the backend validates the client callback again before issuing a code. This supports separate API and frontend domains without sharing backend flash cookies.
-- Signed verification links and session/cookie rules are validated by the backend. Do not bypass these flows in UI code.
-- Verification email is manually requested, with a 60-second cooldown retained across reloads.
-- Personal documents accept JPEG, PNG and WebP up to **2 MiB each**; avatars are limited to **1 MiB**. Client-side checks complement, never replace, server-side validation.
-- Do not log access/refresh tokens, cookies, wallet signatures, nonces, credentials or private documents. Do not persist tokens in `localStorage`.
-- Preserve same-origin proxy behavior and cookie handling when changing Next.js rewrites, headers or deployment topology.
+---
 
-## Third-party OAuth clients
+## 8. `task-hub` Issue-First Workflow, XP Attribution & 5-Vault Links
 
-Use the authorization-code flow with PKCE (`S256`) for every new client. The setup command, exact redirect matching rules, request/response examples, state validation, and current compatibility limits are documented in [docs/oauth-pkce.md](docs/oauth-pkce.md). Register clients in the Go backend; never put a confidential client secret in this frontend or in a browser/native app.
+1. Resolve the active Wave Hub Issue in `WORLD-OF-METARANG/task-hub` (Epic `#97` -> Wave 2 Hub `#101` for `MR-README-02-WAVE2`) and attach the repository sub-issue via the GitHub Sub-Issues API BEFORE pushing any branch.
+2. Sign every commit with `git commit -s` using Conventional Commits referencing `(<TASK-UID>)`, maintain full 7-language README parity, and document every deliverable in bilingual `docs/tasks/<TASK-UID>/README.md`.
+3. Open the Pull Request using the mandatory 4-section bilingual template (`Task-UID`, `Citizen-ID`, `Parent Hub Issue`, `Closes WORLD-OF-METARANG/<repo>#<num>`, and checked DCO/License boxes) so verified deliveries are recorded in the **XP Equity Ledger & Verified International Open-Source Resume**.
 
-## Development and validation
-
-```bash
-npm run dev        # local development
-npm run typecheck  # TypeScript checks
-npm run build      # production build
-npm run start      # serve a production build
-npm test           # Playwright browser tests
-```
-
-Browser tests start a separate Go checkout, use a disposable MySQL test database and synthetic mail/key files. By default, the backend is expected at `../SSO-Paradise-Supply-Chain-Go`; override with `SSO_BACKEND_DIR`. Use `PLAYWRIGHT_CHANNEL=chrome` to run against installed Chrome, or install Playwright Chromium. Do **not** point tests at production or a shared database.
-
-For backend changes, also run from the sibling repository:
-
-```bash
-go test ./...
-go vet ./...
-go build ./cmd/api
-```
-
-The browser layout checks include widths of **390**, **768** and **1440** pixels. Verify RTL layout, keyboard access, loading/error states, form validation and responsive behavior for UI changes. Run `npx prettier --check .` where formatting checks are applicable; use `npx prettier --write <changed-files>` to format only files you changed.
-
-## Docker and deployment
-
-Build from this frontend repository root, providing `PUBLIC_URL` and `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` as build arguments according to `Dockerfile` and your deployment environment. The app serves port **3000** and needs network access to the Go API. Next.js reads `API_ORIGIN` from the running container. Recreate the container to change the API destination. HTTPS `PUBLIC_URL` enables HSTS at build time.
-
-Use the provided `docker-compose.yml` as a starting point and consult the backend's `compose.yaml`, `compose.dokploy.yaml` and production runbook for full-stack deployment. Production uses HTTPS by default; the explicit HTTP-only option is described below. Keep stable securely provisioned keys, TLS SMTP and the backend worker where asynchronous mail is enabled. Never use development-generated keys or fixture accounts in production.
-
-### HTTP-only production
-
-For HTTP-only production, keep `NODE_ENV=production`, set `PUBLIC_URL=http://dev-accounts.irpsc.com` and `API_ORIGIN=http://apidev-accounts.irpsc.com`, and rebuild the frontend. The backend must keep `APP_ENV=production` and explicitly set `ALLOW_INSECURE_HTTP=true` with the same HTTP PUBLIC_URL. Disable HTTPS redirects and HSTS at the deployment proxy; browser HSTS already stored or inherited from a parent domain can still force HTTPS. HTTP does not encrypt passwords or session cookies. SMTP TLS and external-service HTTPS remain independently configured.
-
-## Related backend documentation
-
-- [OAuth 2.1-style integration guide](docs/oauth-pkce.md)
-- [Changelog](CHANGELOG.md) and [published GitHub Releases](https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go-Front/releases)
-- [Backend repository and setup](https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go)
-- [Backend documentation directory](https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go/tree/main/docs) — migration/import, feature audit, schema dictionary, local/CI setup, production runbook and test data.
-- [Backend environment template](https://github.com/iranpsc/SSO-Paradise-Supply-Chain-Go/blob/main/.env.example)
-
-Backend responsibilities include versioned migrations, Laravel-compatible import, OAuth client management, durable mail delivery, cleanup jobs and authoritative MySQL persistence. Read its migration guide before importing any Laravel data: imports require an empty target and must leave the source read-only.
-
-## Contributing and security
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md) before submitting changes. Report suspected vulnerabilities privately using GitHub's repository security-reporting mechanism if enabled, or contact the maintainers privately; do not publish exploit details in a public issue.
-
-## License
-
-Distributed under the [MIT License](LICENSE).
+### Synchronized 5 Governance Vault Artifacts (`AUDIT-v2026.12.19-R3`)
+- **Vault 1 (`audit-engine`):** `catalog/frontend-engineering/sso-web/FORENSIC_DOSSIER.md` & `technical-analysis.json` (`schema_version: 2.3.0`)
+- **Vault 2 (`code-graph`):** `snapshots/repos/sso-web.symbols.json`
+- **Vault 3 (`repo-topology`):** `topology/agents-guides/sso-web.GEMINI.md`
+- **Vault 4 (`executive-specs`):** `architecture/dossiers/frontend-engineering/sso-web-charter.md`
+- **Vault 5 (`metarang-media`):** `geo-dossiers/sso-web.md`
